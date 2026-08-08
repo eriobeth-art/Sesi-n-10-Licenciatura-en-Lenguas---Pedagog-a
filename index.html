@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sesión 10 interactiva de Pedagogía: la enseñanza de la lengua para los pedagogos.">
+<title>Sesión 10 | La enseñanza de la lengua para los pedagogos | UACI</title>
+<style>
+:root{
+  --navy:#112d55;--navy2:#0a203f;--teal:#0c7b87;--gold:#c79024;--gold2:#a97717;
+  --ink:#172338;--muted:#66758a;--bg:#f5f7fb;--paper:#fff;--line:#dbe3ed;
+  --ok:#18784d;--bad:#b42318;--soft:#edf4ff;--tealsoft:#edfafa;
+  --shadow:0 14px 38px rgba(20,48,84,.11);--r:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef3f9 0,#fbfcfe 340px,var(--bg) 100%);line-height:1.6}
+button,input,select,textarea{font:inherit}button{cursor:pointer}a{text-decoration:none}
+.app{max-width:1240px;margin:auto;padding:18px}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:30px;color:#fff;background:linear-gradient(135deg,#0a203f 0,#112d55 53%,#0c7b87 110%);box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:440px;height:440px;border-radius:50%;right:-170px;top:-190px;background:rgba(255,255,255,.08)}
+.hero-in{display:flex;gap:24px;align-items:center;position:relative;z-index:1}
+.logo{width:126px;height:126px;object-fit:contain;background:white;border-radius:20px;padding:7px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.eyebrow{text-transform:uppercase;letter-spacing:.095em;font-weight:900;font-size:.78rem;color:#f4deb1}
+.hero h1{font-size:clamp(1.85rem,4vw,3.1rem);line-height:1.08;margin:.25rem 0 .55rem}
+.hero p{margin:0;color:#e9eff7;max-width:900px}
+.topbar{position:sticky;top:0;z-index:40;padding:10px 0;background:rgba(245,247,251,.94);backdrop-filter:blur(10px)}
+.progress{border:1px solid var(--line);background:white;border-radius:16px;padding:12px 15px;box-shadow:0 6px 18px rgba(20,45,80,.07)}
+.pmeta{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:7px}
+.track{height:11px;background:#dce5ef;border-radius:999px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--navy),var(--teal),var(--gold));transition:.35s}
+.secstatus{display:inline-flex;padding:5px 10px;border-radius:999px;font-size:.82rem;font-weight:900;background:#fff7ed;color:#9a3412}
+.secstatus.on{background:#ecfdf5;color:#166534}.secstatus.locked{background:#fef2f2;color:#991b1b}
+.layout{display:grid;grid-template-columns:285px minmax(0,1fr);gap:18px;align-items:start}
+.sidebar{position:sticky;top:84px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:11px;box-shadow:var(--shadow)}
+.nav{width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:13px;display:flex;gap:10px;align-items:center;font-weight:850;color:var(--ink);margin:2px 0}
+.nav:hover{background:#f5f8fb}.nav.active{background:#eaf2ff;color:var(--navy2)}.nav.locked{opacity:.42;cursor:not-allowed}.nav.done .dot{background:var(--ok);color:#fff}
+.dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#dfe7f0;font-size:.78rem;flex:0 0 auto}.nav.active .dot{background:var(--navy);color:#fff}
+.section{display:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:27px;box-shadow:var(--shadow)}
+.section.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;padding:5px 10px;border-radius:999px;background:#eaf2ff;color:var(--navy2);font-size:.8rem;font-weight:900}
+h2{margin:.35rem 0 .55rem;line-height:1.2}h3{margin-top:22px;line-height:1.3}.lead{color:var(--muted);font-size:1.02rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card,.question,.case,.reading{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}.card h3,.reading h3{margin-top:0}
+.reading{background:linear-gradient(180deg,#f4f8ff,#fff);border-color:#c6d7ee}.tealbox{background:linear-gradient(180deg,#eefafa,#fff);border-color:#b9e0df}
+.visual{width:100%;max-height:430px;object-fit:cover;border-radius:18px;border:1px solid var(--line);display:block;margin:15px 0}
+.call{border-left:5px solid var(--navy);background:#eef4ff;padding:14px 16px;border-radius:12px;margin:16px 0}.call.gold{border-color:var(--gold);background:#fff9eb}.call.teal{border-color:var(--teal);background:#edfafa}.call.red{border-color:var(--bad);background:#fff1f2}
+.field{display:block;font-weight:850;margin:14px 0 7px}input[type=text],input[type=password],select,textarea{width:100%;border:1px solid #c9d5e3;border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:135px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid rgba(17,45,85,.13);border-color:var(--navy)}
+.options{display:grid;gap:8px}.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:#fff}.opt:hover{background:#f8faff}.opt input{margin-top:5px}
+.question{margin:16px 0;background:#fcfdff}.qtitle{font-weight:900;margin-bottom:9px}.counter{text-align:right;color:var(--muted);font-size:.84rem}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:21px}.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--navy);color:#fff;font-weight:900}.btn:hover{background:var(--navy2)}.btn.sec{background:#e3e9f0;color:#213247}.btn.teal{background:var(--teal)}.btn.gold{background:var(--gold2)}.btn.danger{background:var(--bad)}
+.fb{display:none;margin-top:15px;padding:14px 16px;border-radius:13px}.fb.show{display:block}.fb.ok{background:#ecfdf3;border:1px solid #b8eccb;color:#155e31}.fb.err{background:#fff1f2;border:1px solid #fecdd3;color:#9f1d28}.fb.info{background:#eff6ff;border:1px solid #c9ddf4;color:#254d78}
+.small{font-size:.86rem;color:var(--muted)}
+.scorebox{text-align:center;padding:25px;border-radius:18px;background:linear-gradient(135deg,#edf4ff,#eefafa,#fff8e8);border:1px solid #cad7e8}.score{font-size:3.6rem;font-weight:950;line-height:1;color:var(--navy2)}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:#edf3ff;color:var(--navy2)}
+.report{padding:22px;border-radius:21px;background:linear-gradient(180deg,#fff,#f8fafc);border:1px solid var(--line)}
+.report-head{display:flex;align-items:center;gap:18px;padding:18px;border-radius:18px;background:linear-gradient(135deg,#edf4ff,#eefafa,#fff8e8);border:1px solid #cbd8ea}.report-head img{width:95px;height:95px;object-fit:contain;background:#fff;border-radius:12px;padding:4px}.report-head h3{margin:0;color:var(--navy2)}
+.evidence,.logitem{border-top:1px solid var(--line);padding-top:11px;margin-top:12px}.logitem{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fafcff}
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.triad .card{text-align:center}.triad strong{display:block;font-size:1.03rem;color:var(--navy2);margin-bottom:5px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.step{border:1px solid var(--line);border-radius:15px;padding:15px;background:#fff;text-align:center}.stepnum{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:900;margin:0 auto 8px}
+.toast{position:fixed;right:18px;top:18px;z-index:9998;max-width:440px;padding:14px 16px;border-radius:14px;background:#fff7ed;color:#9a3412;border:2px solid #fdba74;box-shadow:var(--shadow);display:none;font-weight:850}.toast.show{display:block}
+.overlay{position:fixed;inset:0;z-index:9999;background:rgba(10,20,38,.95);display:grid;place-items:center;padding:20px}.overlay.hidden{display:none}.lockcard{max-width:580px;width:100%;background:#fff;border-radius:22px;padding:27px;box-shadow:0 24px 70px rgba(0,0,0,.38)}.lockcard h2{color:#991b1b}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto}.nav{min-width:225px}.grid,.grid3,.triad,.flow{grid-template-columns:1fr}.hero-in{flex-direction:column;align-items:flex-start}.logo{width:100px;height:100px}.section{padding:19px}}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff}.hero,.topbar,.sidebar,.btns,footer,.toast,.overlay{display:none!important}.layout{display:block}.section{display:none!important;box-shadow:none;border:0}#s7{display:block!important}.report{border:0;padding:0}}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px}
+</style>
+</head>
+<body>
+<div id="toast" class="toast"></div>
+<div id="lock" class="overlay hidden"><div class="lockcard">
+<div style="font-size:3rem">🔒</div><h2>Actividad bloqueada</h2><p id="lockReason">Se detectó una salida del entorno supervisado.</p>
+<div class="call red">El bloqueo se conserva aunque se recargue la página. Para continuar se requiere la clave docente y el desbloqueo queda registrado.</div>
+<label class="field">Clave docente</label><input id="teacherCode" type="password" autocomplete="off">
+<div class="btns"><button class="btn danger" onclick="unlock()">Desbloquear</button></div><div id="unlockFb" class="fb"></div>
+</div></div>
+
+<div class="app">
+<header class="hero"><div class="hero-in">
+<img class="logo" src="logo_uaci.jpg" alt="Logo UACI">
+<div><div class="eyebrow">UACI · Licenciatura en Lenguas Extranjeras · Pedagogía</div>
+<h1>La enseñanza de la lengua para los pedagogos</h1>
+<p>Sesión 10 · Comprender la enseñanza de una lengua extranjera como práctica lingüística, didáctica, cultural, ética e institucional.</p></div>
+</div></header>
+
+<div class="topbar"><div class="progress">
+<div class="pmeta"><strong>Progreso: <span id="pt">0%</span></strong><span id="secStatus" class="secstatus">◉ Supervisión pendiente</span></div>
+<div class="track"><div id="pb" class="bar"></div></div>
+</div></div>
+
+<main class="layout"><nav id="side" class="sidebar"></nav><div>
+
+<section id="s0" class="section active">
+<span class="tag">Inicio · Sesión 10</span>
+<h2>Registro y propósito</h2>
+<p class="lead">La sesión se centra en enseñar una lengua extranjera desde una perspectiva pedagógica y no solamente lingüística.</p>
+<div class="grid">
+<div><label class="field">Nombre completo *</label><input id="name" type="text"><label class="field">Matrícula *</label><input id="sid" type="text"><label class="field">Grupo *</label><input id="group" type="text"></div>
+<div><label class="field">Institución</label><input value="UACI" readonly><label class="field">Licenciatura</label><input value="Licenciatura en Lenguas Extranjeras" readonly><label class="field">Asignatura</label><input value="Pedagogía" readonly></div>
+</div>
+<div class="call"><strong>Propósito:</strong> comprender que la enseñanza de una lengua extranjera es una práctica pedagógica compleja: lingüística, didáctica, cultural, ética e institucional.</div>
+<div class="call teal"><strong>Pregunta guía:</strong> ¿qué significa enseñar una lengua extranjera desde una perspectiva pedagógica y no solo lingüística?</div>
+<h3>Modo supervisado</h3>
+<div class="grid"><div class="card"><b>Pantalla completa</b><br><span class="small">Se solicitará al iniciar cuando el navegador lo permita.</span></div><div class="card"><b>Control de navegación</b><br><span class="small">Cambio de pestaña o pérdida prolongada de foco puede bloquear la actividad.</span></div></div>
+<label class="opt"><input id="consent" type="checkbox"> Comprendo las condiciones y acepto trabajar en modo supervisado.</label>
+<div class="call gold"><strong>Alcance técnico:</strong> una página web puede detectar eventos del navegador, pero no controlar de forma absoluta otros dispositivos o aplicaciones del sistema.</div>
+<div class="btns"><button class="btn" onclick="start()">Comenzar módulo</button><button class="btn sec" onclick="resetAll()">Borrar progreso</button></div><div id="f0" class="fb"></div>
+</section>
+
+<section id="s1" class="section">
+<span class="tag">Actividad 1 · 15 puntos</span>
+<h2>Enseñar lengua desde la pedagogía</h2>
+<img class="visual" src="visual_1.jpg" alt="Visual de la presentación">
+<div class="reading"><p>No basta con dominar el idioma: el docente debe transformar el saber lingüístico en experiencias formativas. La lengua se enseña en un contexto institucional y cultural; la clase debe tener propósito comunicativo; el estudiante necesita seguridad, mediación, práctica y sentido; y el error puede convertirse en oportunidad de reconstrucción.</p></div>
+<h3>Tres dimensiones de la enseñanza</h3>
+<div class="triad">
+<div class="card"><strong>Lingüística</strong>¿Qué contenido se enseña?<br><span class="small">Vocabulario, gramática, pronunciación, lectura, escritura, escucha y habla.</span></div>
+<div class="card"><strong>Didáctica</strong>¿Cómo se organiza la enseñanza?<br><span class="small">Secuencias, recursos, interacción, evaluación y retroalimentación.</span></div>
+<div class="card"><strong>Pedagógica</strong>¿Para qué se enseña y qué sujeto se forma?<br><span class="small">Comunicación, cultura, autonomía, confianza, inclusión y sentido formativo.</span></div>
+</div>
+<div class="question"><div class="qtitle">1. ¿Qué dimensión pregunta “para qué se enseña y qué sujeto se forma”?</div><div class="options">
+<label class="opt"><input type="radio" name="a1q1" value="a"> Lingüística.</label>
+<label class="opt"><input type="radio" name="a1q1" value="b"> Didáctica.</label>
+<label class="opt"><input type="radio" name="a1q1" value="c"> Pedagógica.</label>
+</div></div>
+<label class="field">Explica por qué dominar el idioma no es suficiente para enseñar una lengua extranjera. *</label>
+<textarea id="a1t" placeholder="Mínimo recomendado: 100 palabras."></textarea><div class="counter"><span id="w1">0</span> palabras</div>
+<div class="btns"><button class="btn" onclick="grade(1)">Revisar actividad</button></div><div id="f1" class="fb"></div>
+</section>
+
+<section id="s2" class="section">
+<span class="tag">Actividad 2 · 15 puntos</span>
+<h2>De la regla al uso comunicativo</h2>
+<img class="visual" src="visual_2.jpg" alt="Visual de la presentación">
+<div class="grid">
+<div class="card"><h3>Visión limitada</h3><ul><li>Repetir palabras.</li><li>Memorizar reglas.</li><li>Traducir frases.</li><li>Contestar ejercicios.</li><li>Evitar errores.</li></ul></div>
+<div class="card"><h3>Visión pedagógica-comunicativa</h3><ul><li>Usar vocabulario en contexto.</li><li>Comprender patrones.</li><li>Construir significados.</li><li>Resolver situaciones reales.</li><li>Aprender a partir del error.</li></ul></div>
+</div>
+<div class="call teal"><strong>Ejemplo:</strong> completar “She ____ coffee” no equivale a hablar de hábitos reales en una conversación.</div>
+<div class="question"><div class="qtitle">1. Una actividad con propósito comunicativo debe priorizar:</div><div class="options">
+<label class="opt"><input type="radio" name="a2q1" value="a"> El uso del idioma en una situación con sentido.</label>
+<label class="opt"><input type="radio" name="a2q1" value="b"> La memorización aislada de reglas.</label>
+<label class="opt"><input type="radio" name="a2q1" value="c"> Evitar toda equivocación.</label>
+</div></div>
+<label class="field">Convierte un ejercicio gramatical aislado en una situación comunicativa significativa. *</label>
+<textarea id="a2t" placeholder="Mínimo recomendado: 110 palabras."></textarea><div class="counter"><span id="w2">0</span> palabras</div>
+<div class="btns"><button class="btn" onclick="grade(2)">Revisar actividad</button></div><div id="f2" class="fb"></div>
+</section>
+
+<section id="s3" class="section">
+<span class="tag">Actividad 3 · Caso 1 · 15 puntos</span>
+<h2>La clase de gramática perfecta</h2>
+<img class="visual" src="visual_3.jpg" alt="Visual de la presentación">
+<div class="case"><p>Un profesor explica reglas, da ejemplos y aplica ejercicios escritos. Sus estudiantes aprueban, pero se bloquean al conversar.</p></div>
+<div class="question"><div class="qtitle">1. ¿Qué dimensión está descuidada principalmente?</div><div class="options">
+<label class="opt"><input type="radio" name="a3q1" value="a"> El uso comunicativo y la mediación pedagógica.</label>
+<label class="opt"><input type="radio" name="a3q1" value="b"> La ortografía de los exámenes.</label>
+<label class="opt"><input type="radio" name="a3q1" value="c"> La cantidad de reglas explicadas.</label>
+</div></div>
+<label class="field">Analiza el caso y propone un rediseño que active experiencia, patrones, práctica en parejas, situación real y reflexión del error. *</label>
+<textarea id="a3t" placeholder="Mínimo recomendado: 130 palabras."></textarea><div class="counter"><span id="w3">0</span> palabras</div>
+<div class="btns"><button class="btn" onclick="grade(3)">Revisar caso</button></div><div id="f3" class="fb"></div>
+</section>
+
+<section id="s4" class="section">
+<span class="tag">Actividad 4 · Caso 2 · 15 puntos</span>
+<h2>El acento perfecto</h2>
+<img class="visual" src="visual_4.jpg" alt="Visual de la presentación">
+<div class="reading tealbox"><p>La lengua también comunica formas de relación, cortesía, valores, registros y pertenencias culturales. La presentación propone reconocer variedades lingüísticas sin desvalorizar identidades.</p></div>
+<div class="case"><p>Una docente corrige constantemente los acentos locales y exige hablar como hablantes nativos estadounidenses. El grupo empieza a evitar participar.</p></div>
+<div class="call gold"><strong>Eje profesional:</strong> ¿buscamos perfección nativa o comunicación clara, respetuosa e inteligible?</div>
+<div class="question"><div class="qtitle">1. ¿Cuál debería ser el objetivo prioritario de la pronunciación?</div><div class="options">
+<label class="opt"><input type="radio" name="a4q1" value="a"> Eliminar toda variedad lingüística.</label>
+<label class="opt"><input type="radio" name="a4q1" value="b"> La inteligibilidad y una comunicación respetuosa.</label>
+<label class="opt"><input type="radio" name="a4q1" value="c"> Imitar obligatoriamente un único acento nativo.</label>
+</div></div>
+<label class="field">Propón una intervención pedagógica que enseñe pronunciación sin humillar y proteja la confianza oral. *</label>
+<textarea id="a4t" placeholder="Mínimo recomendado: 120 palabras."></textarea><div class="counter"><span id="w4">0</span> palabras</div>
+<div class="btns"><button class="btn" onclick="grade(4)">Revisar caso</button></div><div id="f4" class="fb"></div>
+</section>
+
+<section id="s5" class="section">
+<span class="tag">Actividad 5 · Reto · 20 puntos</span>
+<h2>Situación comunicativa significativa</h2>
+<img class="visual" src="visual_5.jpg" alt="Visual de la presentación">
+<p class="lead">Diseña una actividad de inglés que parta de una situación real y no solo de un contenido aislado.</p>
+<div class="grid">
+<div><label class="field">Tema lingüístico *</label><textarea id="m1" placeholder="Vocabulario, estructura o función comunicativa."></textarea></div>
+<div><label class="field">Propósito comunicativo *</label><textarea id="m2" placeholder="¿Para qué usará el idioma el estudiante?"></textarea></div>
+<div><label class="field">Contexto *</label><textarea id="m3" placeholder="Situación real o simulada."></textarea></div>
+<div><label class="field">Interacción *</label><textarea id="m4" placeholder="Pareja, equipo, role-play, debate, entrevista..."></textarea></div>
+<div><label class="field">Elemento cultural *</label><textarea id="m5" placeholder="Cortesía, registro, diversidad o norma social."></textarea></div>
+<div><label class="field">Evaluación formativa *</label><textarea id="m6" placeholder="Rúbrica, autoevaluación, coevaluación o retroalimentación."></textarea></div>
+</div>
+<label class="field">Producto final *</label>
+<select id="product"><option value="">Selecciona</option><option>Diálogo</option><option>Presentación</option><option>Audio</option><option>Correo</option><option>Simulación</option><option>Role-play</option></select>
+<label class="field">Bitácora individual: ¿qué significa para mí enseñar una lengua extranjera desde una perspectiva pedagógica? *</label>
+<textarea id="m7" placeholder="Mínimo recomendado: 100 palabras."></textarea>
+<div class="btns"><button class="btn teal" onclick="gradeDesign()">Evaluar diseño</button></div><div id="f5" class="fb"></div>
+</section>
+
+<section id="s6" class="section">
+<span class="tag">Evaluación final · 20 puntos</span>
+<h2>Evaluación integradora</h2>
+<p class="lead">Responde 15 reactivos sobre enseñanza de lengua, dimensiones, mediación, cultura, error, casos y evaluación formativa.</p>
+<div id="finalQuestions"></div>
+<div class="btns"><button class="btn gold" onclick="gradeFinal()">Calificar evaluación</button></div><div id="f6" class="fb"></div>
+</section>
+
+<section id="s7" class="section">
+<span class="tag">Reporte final</span>
+<h2>Resultado del estudiante</h2>
+<div class="report" id="report">
+<div class="report-head"><img src="logo_uaci.jpg" alt="Logo UACI"><div><h3>UACI</h3><p><strong>Licenciatura en Lenguas Extranjeras</strong></p><p>Pedagogía · Sesión 10</p><p>La enseñanza de la lengua para los pedagogos</p></div></div>
+<div class="grid" style="margin-top:15px"><div class="scorebox"><div class="small">Calificación</div><div id="score" class="score">0</div><strong id="perf">Pendiente</strong></div><div class="card"><h3 style="margin-top:0">Retroalimentación</h3><p id="global">Completa el módulo para generar el resultado.</p></div></div>
+<h3>Datos</h3><table><tr><th>Nombre</th><td id="rn">—</td></tr><tr><th>Matrícula</th><td id="ri">—</td></tr><tr><th>Grupo</th><td id="rg">—</td></tr><tr><th>Fecha</th><td id="rd">—</td></tr></table>
+<h3>Desglose</h3><table><thead><tr><th>Evidencia</th><th>Obtenido</th><th>Valor</th></tr></thead><tbody>
+<tr><td>Dimensiones de la enseñanza</td><td id="r1">0</td><td>15</td></tr>
+<tr><td>Uso comunicativo</td><td id="r2">0</td><td>15</td></tr>
+<tr><td>Caso “gramática perfecta”</td><td id="r3">0</td><td>15</td></tr>
+<tr><td>Caso “acento perfecto”</td><td id="r4">0</td><td>15</td></tr>
+<tr><td>Situación comunicativa significativa</td><td id="r5">0</td><td>20</td></tr>
+<tr><td>Evaluación final</td><td id="r6">0</td><td>20</td></tr>
+<tr><th>Total</th><th id="rt">0</th><th>100</th></tr></tbody></table>
+<h3>Incidencias del modo supervisado</h3><div id="logs"></div>
+<h3>Evidencias escritas</h3><div id="evidence"></div>
+</div>
+<div class="btns"><button class="btn" onclick="makePDF()">Descargar reporte PDF</button><button class="btn sec" onclick="window.print()">Imprimir / Guardar como PDF</button><button class="btn danger" onclick="resetAll()">Borrar progreso</button></div><div id="f7" class="fb"></div>
+</section>
+
+<section id="s8" class="section">
+<span class="tag">Cierre</span>
+<h2>Síntesis y referencias</h2>
+<div class="reading"><h3>Idea final</h3><p>Un docente de lenguas no solo enseña un idioma: acompaña a sus estudiantes a encontrar nuevas formas de decir, pensar y relacionarse con el mundo.</p></div>
+<div class="call"><strong>Evidencias de aprendizaje:</strong> análisis de “La clase de gramática perfecta”, propuesta de intervención para “El acento perfecto”, diseño de una situación comunicativa significativa y bitácora reflexiva individual.</div>
+<div class="call teal"><strong>Criterios:</strong> integra lengua, cultura, comunicación y formación; analiza casos con criterio pedagógico; diseña interacción con propósito comunicativo; incluye evaluación formativa y reflexión.</div>
+<h3>Referencias utilizadas en la presentación</h3>
+<ul><li>Programa de la asignatura Pedagogía. Licenciatura en Lenguas Extranjeras Inglés.</li><li>Zuluaga, O. L., Echeverri, A., Martínez, A., Quiceno, H., Sáenz, J. y Álvarez, A. <em>Pedagogía y epistemología</em>.</li><li>Rodríguez Rivera, V. M. <em>Pedagogía. Teoría general de la educación</em>.</li><li>REDIPE. <em>Pedagogía, aprendizaje y desempeño académico</em>. Tomo XV.</li><li>Liscano, A. <em>La pedagogía como ciencia de la educación</em>.</li></ul>
+</section>
+
+</div></main>
+<footer>UACI · Licenciatura en Lenguas Extranjeras · Pedagogía</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script>
+const KEY='uaci_pedagogia_lenguas_s10_v1';
+const UNLOCK_HASH='5919a616e387741add95c8db768cf2ed838399521c116cfe6f12f9e0d7801458';
+const N=['Registro','Dimensiones','Uso comunicativo','Caso 1','Caso 2','Reto didáctico','Evaluación final','Reporte','Cierre'];
+const DEF={cur:0,un:0,done:Array(9).fill(false),started:false,finished:false,stu:{},sc:{a1:0,a2:0,a3:0,a4:0,a5:0,final:0},resp:{},draft:{},security:{locked:false,reason:'',fullscreenRequired:false,attempts:0,incidents:[]}};
+let S=load(),blurTimer=null,transition=false,toastTimer=null;
+function cp(x){return JSON.parse(JSON.stringify(x))}
+function merge(a,b){for(const k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k])a[k]=merge(a[k],b[k]);else a[k]=b[k]}return a}
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY));return x?merge(cp(DEF),x):cp(DEF)}catch(e){return cp(DEF)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function wc(x){return(String(x).trim().match(/\S+/g)||[]).length}
+function norm(x){return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function esc(x){return String(x??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function fb(id,msg,type='info'){let e=document.getElementById(id);e.className='fb show '+type;e.innerHTML=msg;e.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function nav(){let x=document.getElementById('side');x.innerHTML='';N.forEach((n,i)=>{let b=document.createElement('button');b.className='nav'+(i===S.cur?' active':'')+(S.done[i]?' done':'')+(i>S.un?' locked':'');b.innerHTML=`<span class="dot">${S.done[i]?'✓':i+1}</span><span>${n}</span>`;b.onclick=()=>{if(i<=S.un&&!S.security.locked)go(i)};x.appendChild(b)})}
+function progress(){let d=S.done.slice(0,7).filter(Boolean).length,p=Math.round(d/7*100);document.getElementById('pt').textContent=p+'%';document.getElementById('pb').style.width=p+'%';let e=document.getElementById('secStatus');if(S.security.locked){e.className='secstatus locked';e.textContent='🔒 Bloqueado'}else if(S.started&&!S.finished){e.className='secstatus on';e.textContent='● Supervisión activa'}else if(S.finished){e.className='secstatus on';e.textContent='✓ Módulo finalizado'}else{e.className='secstatus';e.textContent='◉ Supervisión pendiente'}}
+function go(i){if(i>S.un||S.security.locked)return;document.querySelectorAll('.section').forEach(e=>e.classList.remove('active'));document.getElementById('s'+i).classList.add('active');S.cur=i;save();nav();progress();window.scrollTo({top:0,behavior:'smooth'});if(i===7)report()}
+function complete(i,n){S.done[i]=true;S.un=Math.max(S.un,n);save();nav();progress();setTimeout(()=>go(n),400)}
+async function start(){let n=document.getElementById('name').value.trim(),id=document.getElementById('sid').value.trim(),g=document.getElementById('group').value.trim();if(!n||!id||!g)return fb('f0','Completa nombre, matrícula y grupo.','err');if(!document.getElementById('consent').checked)return fb('f0','Debes aceptar las condiciones del modo supervisado.','err');S.stu={name:n,id,group:g};let fs=false;if(document.fullscreenEnabled){try{await document.documentElement.requestFullscreen();fs=true}catch(e){}}S.started=true;S.security.fullscreenRequired=fs;S.done[0]=true;S.un=1;save();fb('f0',fs?'Modo supervisado activo en pantalla completa.':'Modo supervisado activo; el navegador no concedió pantalla completa.','ok');nav();progress();setTimeout(()=>go(1),500)}
+const specs={
+1:{max:15,min:100,radio:['a1q1','c'],terms:['linguistic','didactic','pedagog','comunic','cultura','formacion']},
+2:{max:15,min:110,radio:['a2q1','a'],terms:['contexto','comunic','situacion','signific','error','interaccion']},
+3:{max:15,min:130,radio:['a3q1','a'],terms:['gramatica','comunic','pareja','situacion real','error','patron','experiencia']},
+4:{max:15,min:120,radio:['a4q1','b'],terms:['inteligibilidad','pronunciacion','confianza','respeto','acento','identidad','retroaliment']}
+};
+function rr(name){let e=document.querySelector(`input[name="${name}"]:checked`);return e?e.value:''}
+function scoreText(text,min,terms,max){let n=norm(text),hits=terms.filter(t=>n.includes(norm(t))).length,len=Math.min(wc(text)/min,1);return {points:Math.round((len*.42+hits/terms.length*.58)*max),hits,words:wc(text)}}
+function grade(i){if(S.security.locked)return;let sp=specs[i],v=rr(sp.radio[0]);if(!v)return fb('f'+i,'Responde la pregunta objetiva.','err');let t=document.getElementById('a'+i+'t').value.trim();if(wc(t)<Math.round(sp.min*.55))return fb('f'+i,'Amplía la respuesta para poder evaluarla.','err');let objMax=Math.round(sp.max*.4),op=v===sp.radio[1]?objMax:0,ts=scoreText(t,sp.min,sp.terms,sp.max-objMax),score=Math.min(sp.max,op+ts.points);S.sc['a'+i]=score;S.resp['a'+i]=t;save();fb('f'+i,`<b>Puntaje: ${score}/${sp.max}.</b> La respuesta integra ${ts.hits}/${sp.terms.length} núcleos conceptuales y ${ts.words} palabras.`,score>=sp.max*.7?'ok':'info');complete(i,i+1)}
+function gradeDesign(){if(S.security.locked)return;let product=document.getElementById('product').value,ids=['m1','m2','m3','m4','m5','m6','m7'],texts=ids.map(id=>document.getElementById(id).value.trim());if(!product)return fb('f5','Selecciona el producto final.','err');if(texts.slice(0,6).some(x=>wc(x)<15)||wc(texts[6])<55)return fb('f5','Desarrolla los siete apartados con suficiente detalle.','err');let all=norm(product+' '+texts.join(' ')),terms=['linguist','proposito','contexto','interaccion','cultural','evaluacion','retroaliment','comunic','reflex','formativ'];let hits=terms.filter(t=>all.includes(norm(t))).length,words=texts.reduce((a,b)=>a+wc(b),0);let score=Math.min(20,Math.round((Math.min(words/320,1)*.4+hits/terms.length*.6)*20));S.sc.a5=score;S.resp.a5={product,texts};save();fb('f5',`<b>Puntaje orientativo: ${score}/20.</b> El diseño integra ${hits}/${terms.length} núcleos conceptuales y ${words} palabras.`,score>=14?'ok':'info');complete(5,6)}
+const F=[
+['Enseñar una lengua desde la pedagogía significa:',['Articular lengua, método, cultura y formación','Transmitir reglas solamente','Evitar toda interacción'],0],
+['La dimensión lingüística responde a:',['Qué contenido del idioma se enseña','Para qué sujeto se forma','Qué evaluación ética se aplica'],0],
+['La dimensión didáctica responde a:',['Cómo se organiza la enseñanza','Qué cultura se elimina','Qué acento es superior'],0],
+['La dimensión pedagógica responde a:',['Para qué se enseña y qué sujeto se forma','Qué regla se memoriza','Qué traducción es literal'],0],
+['Una visión comunicativa busca:',['Usar el idioma en contexto','Memorizar sin uso','Evitar errores a toda costa'],0],
+['La lengua también comunica:',['Relaciones, cortesía, valores y registros','Solo gramática','Solo pronunciación'],0],
+['El docente mediador:',['Escucha, pregunta, modela y reconstruye','Humilla el error','Sustituye el pensamiento del estudiante'],0],
+['En el caso de gramática perfecta, el problema es:',['Saber reglas sin poder usarlas comunicativamente','Falta de ejercicios escritos','Falta de exámenes'],0],
+['Una corrección pedagógica debe:',['Evitar humillar y favorecer comprensión','Penalizar la variedad lingüística','Exigir perfección nativa'],0],
+['En pronunciación, el objetivo prioritario es:',['Inteligibilidad','Imitación obligatoria de un acento único','Cero errores'],0],
+['Una situación comunicativa significativa incluye:',['Propósito, contexto e interacción','Solo una lista de palabras','Solo traducción'],0],
+['Un elemento cultural puede ser:',['Cortesía, registro o diversidad','Solo ortografía','Solo puntuación'],0],
+['La evaluación formativa puede incluir:',['Rúbrica, autoevaluación o retroalimentación','Solo examen final','Solo asistencia'],0],
+['El error, desde esta perspectiva, es:',['Oportunidad de reconstrucción','Motivo de vergüenza','Razón para dejar de participar'],0],
+['Evaluar implica también valorar:',['Comprensión, uso y reflexión','Solo el producto final','Solo número de aciertos'],0]
+];
+function renderFinal(){document.getElementById('finalQuestions').innerHTML=F.map((x,i)=>`<div class="question"><div class="qtitle">${i+1}. ${x[0]}</div><div class="options">${x[1].map((o,j)=>`<label class="opt"><input type="radio" name="fq${i}" value="${j}">${o}</label>`).join('')}</div></div>`).join('')}
+function gradeFinal(){if(S.security.locked)return;let a=0,c=0;F.forEach((x,i)=>{let e=document.querySelector(`input[name="fq${i}"]:checked`);if(e){a++;if(+e.value===x[2])c++}});if(a<F.length)return fb('f6',`Faltan ${F.length-a} reactivos.`,'err');S.sc.final=Math.round(c/F.length*20);S.done[6]=S.done[7]=true;S.un=8;S.finished=true;save();fb('f6',`<b>${c}/${F.length} aciertos · ${S.sc.final}/20 puntos.</b>`,'ok');transition=true;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{}).finally(()=>transition=false);else transition=false;nav();progress();setTimeout(()=>go(7),550)}
+function total(){return Object.values(S.sc).reduce((a,b)=>a+(+b||0),0)}
+function perf(t){return t>=90?['Sobresaliente','Integra lengua, didáctica, cultura, mediación y formación con criterio pedagógico sólido.']:t>=80?['Satisfactorio','Comprende y aplica adecuadamente los ejes centrales de la sesión.']:t>=70?['En desarrollo','Cuenta con bases suficientes; conviene reforzar mediación, cultura y diseño comunicativo.']:['Requiere reforzamiento','Revisa dimensiones de la enseñanza, uso comunicativo, mediación del error e inteligibilidad.']}
+function report(){let t=total(),p=perf(t);document.getElementById('score').textContent=t;document.getElementById('perf').textContent=p[0];document.getElementById('global').textContent=p[1];document.getElementById('rn').textContent=S.stu.name||'—';document.getElementById('ri').textContent=S.stu.id||'—';document.getElementById('rg').textContent=S.stu.group||'—';document.getElementById('rd').textContent=new Date().toLocaleString('es-MX');for(let i=1;i<=5;i++)document.getElementById('r'+i).textContent=S.sc['a'+i];document.getElementById('r6').textContent=S.sc.final;document.getElementById('rt').textContent=t;let logs=S.security.incidents||[];document.getElementById('logs').innerHTML=logs.length?logs.map((x,i)=>`<div class="logitem"><b>${i+1}. ${esc(x.type)}</b><br>${esc(x.time)}<br><span class="small">${esc(x.reason)}</span></div>`).join(''):'<div class="call">Sin incidencias registradas.</div>';let parts=[];for(let i=1;i<=4;i++)parts.push(`<div class="evidence"><h4>Actividad ${i}</h4><p>${esc(S.resp['a'+i]||'—')}</p></div>`);if(S.resp.a5){parts.push(`<div class="evidence"><h4>Situación comunicativa significativa · Producto: ${esc(S.resp.a5.product)}</h4>${S.resp.a5.texts.map((x,i)=>`<p><b>${i+1}.</b> ${esc(x)}</p>`).join('')}</div>`)}document.getElementById('evidence').innerHTML=parts.join('')}
+async function makePDF(){if(!window.jspdf)return fb('f7','No se cargó el generador. Usa Imprimir / Guardar como PDF.','err');let {jsPDF}=window.jspdf,d=new jsPDF(),t=total(),p=perf(t),y=18,m=16,w=178;function L(x,s=10,b=false){d.setFont('helvetica',b?'bold':'normal');d.setFontSize(s);let a=d.splitTextToSize(String(x||'—'),w);if(y+a.length*5.5>280){d.addPage();y=18}d.text(a,m,y);y+=a.length*5.5}d.setFillColor(17,45,85);d.rect(0,0,210,29,'F');d.setTextColor(255,255,255);d.setFontSize(15);d.text('UACI - Licenciatura en Lenguas Extranjeras',16,18);d.setTextColor(23,35,56);y=40;L('Pedagogia - Sesion 10',14,true);L('La ensenanza de la lengua para los pedagogos',12,true);L(`Estudiante: ${S.stu.name}`);L(`Matricula: ${S.stu.id}  Grupo: ${S.stu.group}`);L(`Calificacion: ${t}/100 - ${p[0]}`,13,true);L(p[1]);L('Desglose',12,true);L(`Dimensiones: ${S.sc.a1}/15`);L(`Uso comunicativo: ${S.sc.a2}/15`);L(`Caso gramatica: ${S.sc.a3}/15`);L(`Caso acento: ${S.sc.a4}/15`);L(`Situacion comunicativa: ${S.sc.a5}/20`);L(`Evaluacion final: ${S.sc.final}/20`);L('Incidencias del modo supervisado',12,true);if((S.security.incidents||[]).length)S.security.incidents.forEach((x,i)=>L(`${i+1}. ${x.type} - ${x.time}: ${x.reason}`,9));else L('Sin incidencias registradas.',9);L('Evidencias escritas',12,true);for(let i=1;i<=4;i++){L(`Actividad ${i}`,10,true);L(S.resp['a'+i]||'—',9)}if(S.resp.a5){L(`Producto: ${S.resp.a5.product}`,10,true);S.resp.a5.texts.forEach((x,i)=>L(`${i+1}. ${x}`,9))}d.save('reporte_sesion10_pedagogia_lenguas_UACI.pdf');fb('f7','Reporte PDF generado.','ok')}
+function securityActive(){return S.started&&!S.finished&&!S.security.locked&&S.cur>=1&&S.cur<=6}
+function showToast(msg){S.security.attempts++;save();let e=document.getElementById('toast');e.textContent='⚠ '+msg;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),4200)}
+function lockIt(reason,type){if(!securityActive())return;S.security.locked=true;S.security.reason=reason;S.security.incidents.push({type,reason,time:new Date().toLocaleString('es-MX')});save();document.getElementById('lockReason').textContent=reason;document.getElementById('lock').classList.remove('hidden');progress();nav()}
+async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function unlock(){let code=document.getElementById('teacherCode').value;if(await sha256(code)!==UNLOCK_HASH)return fb('unlockFb','Clave incorrecta.','err');transition=true;S.security.locked=false;S.security.incidents.push({type:'Desbloqueo docente',reason:'Reactivación mediante clave docente.',time:new Date().toLocaleString('es-MX')});save();try{if(S.security.fullscreenRequired&&document.fullscreenEnabled&&!document.fullscreenElement)await document.documentElement.requestFullscreen()}catch(e){}document.getElementById('teacherCode').value='';document.getElementById('lock').classList.add('hidden');transition=false;progress();nav()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&securityActive())lockIt('Se detectó cambio de pestaña o la página quedó oculta.','Cambio de pestaña')});
+window.addEventListener('blur',()=>{if(securityActive()){clearTimeout(blurTimer);blurTimer=setTimeout(()=>{if(!document.hasFocus()&&!document.hidden)lockIt('La ventana perdió el foco durante más de un segundo.','Pérdida de foco')},1200)}});
+window.addEventListener('focus',()=>clearTimeout(blurTimer));
+document.addEventListener('fullscreenchange',()=>{if(!transition&&securityActive()&&S.security.fullscreenRequired&&!document.fullscreenElement)lockIt('Se salió de la pantalla completa requerida.','Salida de pantalla completa')});
+window.addEventListener('beforeunload',e=>{if(securityActive()){S.security.locked=true;S.security.reason='Se intentó salir o recargar la página.';S.security.incidents.push({type:'Salida o recarga',reason:S.security.reason,time:new Date().toLocaleString('es-MX')});save();e.preventDefault();e.returnValue=''}});
+document.addEventListener('keydown',e=>{if(!securityActive())return;let k=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey;if((ctrl&&['l','t','n','w','r','p','s','u'].includes(k))||['f6','f11'].includes(k)||(e.altKey&&['arrowleft','arrowright','tab'].includes(k))){e.preventDefault();showToast('Acceso de navegación bloqueado durante el modo supervisado.')}});
+['copy','cut','paste','contextmenu'].forEach(ev=>document.addEventListener(ev,e=>{if(securityActive()){e.preventDefault();showToast('Esta función está deshabilitada durante la actividad.')}}));
+const originalOpen=window.open;window.open=function(){if(securityActive()){showToast('No se permite abrir otra ventana durante la actividad.');return null}return originalOpen.apply(window,arguments)};
+function collect(){let d={};document.querySelectorAll('input,select,textarea').forEach(e=>{if(e.id==='teacherCode')return;let k=e.id||e.name;if(!k)return;if(e.type==='radio')d[k]=document.querySelector(`input[name="${e.name}"]:checked`)?.value||'';else if(e.type==='checkbox')d[k]=e.checked;else d[k]=e.value});S.draft=d;save()}
+function restore(){let d=S.draft||{};document.querySelectorAll('input,select,textarea').forEach(e=>{let k=e.id||e.name;if(!(k in d))return;if(e.type==='radio')e.checked=e.value===d[k];else if(e.type==='checkbox')e.checked=!!d[k];else e.value=d[k]});if(S.stu.name){document.getElementById('name').value=S.stu.name;document.getElementById('sid').value=S.stu.id;document.getElementById('group').value=S.stu.group}counts()}
+function counts(){for(let i=1;i<=4;i++)document.getElementById('w'+i).textContent=wc(document.getElementById('a'+i+'t').value)}
+document.addEventListener('input',()=>{collect();counts()});document.addEventListener('change',collect);
+function resetAll(){if(confirm('¿Borrar todo el progreso, respuestas e incidencias?')){localStorage.removeItem(KEY);location.reload()}}
+renderFinal();restore();nav();progress();if(S.security.locked){document.getElementById('lockReason').textContent=S.security.reason||'La actividad está bloqueada.';document.getElementById('lock').classList.remove('hidden')}go(Math.min(S.cur,S.un));
+</script>
+</body>
+</html>
